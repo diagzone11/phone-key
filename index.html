@@ -167,6 +167,31 @@
   .slide.done .knob { background: var(--ok); color: #fff; }
   .slide.fail .knob { background: var(--bad); color: #fff; animation: shake .4s; }
   @keyframes shake { 25% { margin-left: -6px; } 75% { margin-left: 6px; } }
+  .step { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .step b { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--bg2); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .qrbox { align-self: center; width: 232px; height: 232px; background: #fff; border-radius: 18px; padding: 10px; box-shadow: 0 8px 30px #0006; }
+  .qrbox svg { width: 100%; height: 100%; display: block; }
+  .guestBox { background: var(--bg2); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .fp { font-size: 14px; color: var(--muted); }
+  .fp b { white-space: nowrap; color: var(--text); font-family: ui-monospace, monospace; font-size: 17px; letter-spacing: 1px; }
+  h3.sub { font-size: 15px; color: var(--muted); font-weight: 600; margin: 8px 0 -6px; }
+  .klist { display: flex; flex-direction: column; gap: 8px; }
+  .krow { display: flex; align-items: center; gap: 12px; background: var(--bg2); border-radius: 14px; padding: 12px 14px; }
+  .krow .kt { flex: 1; display: flex; flex-direction: column; gap: 3px; font-size: 15px; }
+  .krow .kt small { color: var(--muted); font-size: 12px; }
+  .krow .kt small.exp { color: var(--bad); }
+  .krow button { color: var(--bad); font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 10px; background: #ff5a5a14; }
+  .klist .empty { color: var(--dim); font-size: 14px; padding: 4px 2px; }
+  .note.small { font-size: 12px; }
+  .scanner { position: fixed; inset: 0; z-index: 100; background: #000; }
+  .scanner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scanner .frame { position: absolute; left: 50%; top: 45%; width: 250px; height: 250px; transform: translate(-50%, -50%); border-radius: 24px;
+    box-shadow: 0 0 0 9999px #000a; border: 3px solid #fff; }
+  .scanTop { position: absolute; top: 0; left: 0; right: 0; padding: calc(env(safe-area-inset-top) + 14px) 16px 14px; display: flex; align-items: center; gap: 14px; color: #fff; font-weight: 600; }
+  .scanTop .x { width: 40px; height: 40px; border-radius: 50%; background: #ffffff22; color: #fff; font-size: 18px; }
+  .scanBottom { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 24px calc(env(safe-area-inset-bottom) + 24px); display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .scanMsg { color: #ddd; font-size: 14px; text-align: center; }
+  .scanBottom .btn { width: 100%; }
   .swatches { display: flex; gap: 14px; }
   .sw { width: 38px; height: 38px; border-radius: 50%; border: 2px solid transparent; outline: 2px solid transparent; outline-offset: 2px; }
   .sw.sel { outline-color: var(--text); }
@@ -210,6 +235,8 @@
     <symbol id="i-seat" viewBox="0 0 24 24"><path d="M8 3.5c-1.3 0-2 1-1.8 2.3l1.3 8.2h7.5M7.5 14l-1 6.5M15 14l3 6.5M10 17h6"/><path d="M14 4.5c0 1.5-1 1.5-1 3s1 1.5 1 3M17 4.5c0 1.5-1 1.5-1 3s1 1.5 1 3"/></symbol>
     <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M3.8 10.5 10 12M20.2 10.5 14 12M12 14v6.5"/></symbol>
     <symbol id="i-defrost" viewBox="0 0 24 24"><path d="M4 17c2.5-6 13.5-6 16 0M7 9c0-2 1-2 1-4M12 8c0-2 1-2 1-4M17 9c0-2 1-2 1-4"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14c2 .8 3 2.8 3.2 6"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2M18 14h2v2"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
     <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8M7 6.5a7 7 0 1 0 10 0"/></symbol>
@@ -231,6 +258,7 @@
       <input id="vin" class="vin" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="5YJ3E1EA1KF000000">
     </label>
     <button class="btn pri" id="connectBtn">დაკავშირება</button>
+    <button class="btn sec2" id="inviteBtn"><svg class="i" style="width:20px;height:20px;vertical-align:-4px;margin-right:6px"><use href="#i-qr"/></svg>მაქვს მოსაწვევი QR კოდი</button>
     <button class="btn sec2" id="demoBtn">დემო რეჟიმი</button>
   </div>
 </main>
@@ -274,6 +302,7 @@
     <button class="row" data-page="pClimate"><span class="ic"><svg class="i"><use href="#i-fan"/></svg></span><span class="tx"><span class="t">კლიმატი</span><span class="s" id="climateSub">—</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
     <button class="row" data-page="pCharge"><span class="ic"><svg class="i"><use href="#i-bolt"/></svg></span><span class="tx"><span class="t">დატენვა</span><span class="s" id="chargeRowSub">—</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
     <button class="row" data-page="pFind"><span class="ic"><svg class="i"><use href="#i-search"/></svg></span><span class="tx"><span class="t">მანქანის ძებნა</span><span class="s">ფარები, საყვირი</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
+    <button class="row" data-page="pShare" id="shareRow"><span class="ic"><svg class="i"><use href="#i-share"/></svg></span><span class="tx"><span class="t">გასაღების გაზიარება</span><span class="s" id="shareSub">QR კოდით, ბარათის გარეშე</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
     <button class="row" data-page="pKey"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span class="tx"><span class="t">ტელეფონის გასაღები</span><span class="s" id="keySub">—</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
     <button class="row" data-page="pConn"><span class="ic"><svg class="i"><use href="#i-bt"/></svg></span><span class="tx"><span class="t">კავშირი</span><span class="s" id="connSub">Bluetooth</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
     <button class="row" data-page="pLog"><span class="ic"><svg class="i"><use href="#i-list"/></svg></span><span class="tx"><span class="t">ჟურნალი</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
@@ -347,6 +376,33 @@
   </div>
 </div></section>
 
+<section class="page" id="pShare"><div class="inner">
+  <div class="phead"><button data-back><svg class="i"><use href="#i-back"/></svg></button><h2>გასაღების გაზიარება</h2></div>
+  <div class="step"><b>1</b><span>მეგობარმა თავის ტელეფონზე გახსნას Phone Key, დააჭიროს „მაქვს მოსაწვევი" და დაასკანეროს ეს კოდი:</span></div>
+  <div class="qrbox" id="inviteQr"></div>
+  <div class="step"><b>2</b><span>მის ტელეფონზე გამოჩნდება მისი გასაღების კოდი. დაასკანერე ის აქედან, მანქანასთან ახლოს:</span></div>
+  <button class="btn pri" id="scanGuestBtn"><svg class="i" style="width:20px;height:20px;vertical-align:-4px;margin-right:6px"><use href="#i-qr"/></svg>მეგობრის კოდის დასკანერება</button>
+  <div class="guestBox hidden" id="guestBox">
+    <div class="fp">შეადარე კოდი მეგობრის ეკრანზე: <b id="guestFp">—</b></div>
+    <label class="f">სახელი<input id="guestName" maxlength="24" placeholder="მაგ. ნიკა"></label>
+    <label class="f">ვადა<select id="guestExp">
+      <option value="24">1 დღე</option><option value="72">3 დღე</option><option value="168" selected>1 კვირა</option><option value="720">1 თვე</option><option value="0">უვადოდ</option>
+    </select></label>
+    <div class="two"><button class="btn sec2" id="guestCancelBtn">გაუქმება</button><button class="btn pri" id="addGuestBtn">დამატება</button></div>
+  </div>
+  <h3 class="sub">გაზიარებული გასაღებები</h3>
+  <div class="klist" id="sharedList"></div>
+  <p class="note small">სტუმარი ემატება მძღოლის უფლებით: შეუძლია გაღება და მართვა, მაგრამ სხვა გასაღებს ვერ დაამატებს. ვადაგასული გასაღები მანქანიდან იშლება, როცა შენი ტელეფონი შემდეგ ჯერზე დაუკავშირდება მანქანას.</p>
+</div></section>
+
+<section class="page" id="pGuest"><div class="inner">
+  <div class="phead"><button data-back><svg class="i"><use href="#i-back"/></svg></button><h2>ჩემი გასაღების კოდი</h2></div>
+  <p class="note">აჩვენე ეს კოდი მანქანის მფლობელს. ის დაასკანერებს და შენი ტელეფონი მანქანის გასაღები გახდება.</p>
+  <div class="qrbox" id="myQr"></div>
+  <div class="fp" style="text-align:center">შემოწმების კოდი: <b id="myFp">—</b></div>
+  <button class="btn pri" id="guestConnectBtn">დამამატა, დაკავშირება</button>
+</div></section>
+
 <section class="page" id="pKey"><div class="inner">
   <div class="phead"><button data-back><svg class="i"><use href="#i-back"/></svg></button><h2>ტელეფონის გასაღები</h2></div>
   <p class="note" id="keyState">—</p>
@@ -358,6 +414,7 @@
     </div>
     <button class="btn pri" id="pairBtn">დამატება</button>
     <p class="note hidden" id="pairHint">ველოდები ბარათის შეხებას კონსოლზე… (60 წამი)</p>
+    <button class="btn sec2" id="showMyQrBtn">ბარათი არ მაქვს: მფლობელმა დამამატოს QR-ით</button>
   </div>
 </div></section>
 
