@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<title>Phone Key</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #0b0d10; --card: #15181d; --line: #242931; --text: #eef1f5; --muted: #8b93a1;
+    --accent: #3e6ae1; --ok: #2fbf71; --warn: #e5a13a; --bad: #e5484d;
+    font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Georgian", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg); color: var(--text); min-height: 100dvh; display: flex; justify-content: center; }
+  .app { width: 100%; max-width: 440px; padding: max(18px, env(safe-area-inset-top)) 18px 28px; display: flex; flex-direction: column; gap: 16px; }
+  header { display: flex; align-items: center; justify-content: space-between; }
+  h1 { font-size: 22px; margin: 0; font-weight: 600; letter-spacing: .2px; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .badge { font-size: 12px; padding: 6px 10px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .badge.on .dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+  .badge.busy .dot { background: var(--warn); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+
+  .car { position: relative; background: radial-gradient(120% 80% at 50% 0%, #1b2130, var(--card)); border: 1px solid var(--line); border-radius: 24px; padding: 18px; }
+  .car svg { width: 100%; height: 180px; display: block; }
+  .car .part { fill: #2a3140; stroke: #46506a; stroke-width: 1.5; transition: fill .3s; }
+  .car .part.open { fill: var(--warn); }
+  .car .body { fill: #1f2532; stroke: #46506a; stroke-width: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; justify-content: center; }
+  .chip { font-size: 12px; padding: 4px 9px; border-radius: 99px; background: #0f1216; border: 1px solid var(--line); color: var(--muted); }
+  .chip.warn { color: var(--warn); border-color: #5a4320; }
+
+  .lock { align-self: center; width: 148px; height: 148px; border-radius: 50%; border: none; cursor: pointer; color: white;
+    background: linear-gradient(160deg, #2b3446, #161b24); box-shadow: 0 10px 30px #0008, inset 0 1px 0 #ffffff14;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 14px; transition: transform .1s; }
+  .lock:active { transform: scale(.96); }
+  .lock.unlocked { background: linear-gradient(160deg, #2f6b4c, #163324); }
+  .lock svg { width: 46px; height: 46px; }
+  .lock:disabled { opacity: .5; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .btn { background: var(--card); border: 1px solid var(--line); color: var(--text); border-radius: 16px; padding: 14px 6px; font-size: 13px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: inherit; }
+  .btn svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .btn:active { background: #1d222a; }
+  .btn:disabled { opacity: .45; }
+  .primary { background: var(--accent); border-color: var(--accent); color: white; border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; font-family: inherit; }
+  .primary:disabled { opacity: .5; }
+  .ghost { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 14px; padding: 12px; font-size: 14px; cursor: pointer; width: 100%; font-family: inherit; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .card h2 { font-size: 16px; margin: 0; }
+  .card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+  input, select { background: #0f1216; border: 1px solid var(--line); color: var(--text); border-radius: 12px; padding: 12px; font-size: 16px; font-family: ui-monospace, monospace; letter-spacing: 1px; }
+  select { font-family: inherit; letter-spacing: 0; }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(120px); background: #1d222a; border: 1px solid var(--line);
+    padding: 12px 16px; border-radius: 14px; font-size: 14px; transition: transform .25s; max-width: 92vw; z-index: 9; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.err { border-color: var(--bad); }
+  details { color: var(--muted); font-size: 12px; }
+  summary { cursor: pointer; padding: 4px 0; }
+  #log { font-family: ui-monospace, monospace; font-size: 11px; white-space: pre-wrap; max-height: 180px; overflow: auto; background: #0f1216; border-radius: 10px; padding: 10px; margin-top: 8px; }
+  .hidden { display: none !important; }
+  .notice { border-color: #5a4320; }
+  .notice h2 { color: var(--warn); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1 id="title">Phone Key</h1>
+      <div class="sub" id="vinLabel">მანქანა არ არის არჩეული</div>
+    </div>
+    <div class="badge" id="badge"><span class="dot"></span><span id="badgeText">გათიშული</span></div>
+  </header>
+
+  <!-- Unsupported browser -->
+  <section class="card notice hidden" id="unsupported">
+    <h2>Bluetooth მიუწვდომელია</h2>
+    <p>ეს ბრაუზერი Web Bluetooth-ს არ უჭერს მხარს. გახსენი Android-ზე Chrome-ით (ან Windows/Mac-ზე Chrome/Edge-ით). iPhone-ზე გამოიყენე Bluefy ბრაუზერი. გვერდი HTTPS-ით ან localhost-ით უნდა იყოს გახსნილი.</p>
+  </section>
+
+  <!-- Setup -->
+  <section class="card" id="setup">
+    <h2>მანქანის დაკავშირება</h2>
+    <p>ჩაწერე მანქანის VIN. ტელეფონი Bluetooth-ით პირდაპირ მანქანას დაუკავშირდება, ინტერნეტის ან Tesla-ს ანგარიშის გარეშე.</p>
+    <label>VIN (17 სიმბოლო)
+      <input id="vin" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="5YJ3E1EA1KF000000">
+    </label>
+    <button class="primary" id="connectBtn">დაკავშირება</button>
+  </section>
+
+  <!-- Pairing -->
+  <section class="card hidden" id="pairing">
+    <h2>ტელეფონის გასაღებად დამატება</h2>
+    <p>ეს ტელეფონი მანქანაში ჯერ არ არის დამატებული. დააჭირე „დამატებას“, შემდეგ <b>შეეხე არსებულ Key Card-ს</b> ცენტრალურ კონსოლზე (ტელეფონის სადგამთან) და დაადასტურე ეკრანზე.</p>
+    <div class="row">
+      <label>როლი
+        <select id="role"><option value="2">მფლობელი</option><option value="3">მძღოლი</option></select>
+      </label>
+      <label>მოწყობილობა
+        <select id="form"><option value="7">Android</option><option value="6">iPhone</option></select>
+      </label>
+    </div>
+    <button class="primary" id="pairBtn">დამატება</button>
+    <p id="pairHint" class="hidden">⏳ ველოდები ბარათის შეხებას კონსოლზე… (60 წამი)</p>
+  </section>
+
+  <!-- Controls -->
+  <section id="controls" class="hidden" style="display:flex;flex-direction:column;gap:16px">
+    <div class="car">
+      <svg viewBox="0 0 200 180" aria-hidden="true">
+        <rect class="body" x="58" y="10" width="84" height="160" rx="34"/>
+        <rect class="part" id="p-frontTrunk" x="66" y="16" width="68" height="28" rx="14"/>
+        <rect class="part" id="p-frontDriverDoor" x="52" y="58" width="12" height="40" rx="5"/>
+        <rect class="part" id="p-frontPassengerDoor" x="136" y="58" width="12" height="40" rx="5"/>
+        <rect class="part" id="p-rearDriverDoor" x="52" y="102" width="12" height="38" rx="5"/>
+        <rect class="part" id="p-rearPassengerDoor" x="136" y="102" width="12" height="38" rx="5"/>
+        <rect class="part" id="p-rearTrunk" x="66" y="138" width="68" height="26" rx="12"/>
+        <circle class="part" id="p-chargePort" cx="58" cy="146" r="5"/>
+        <rect x="72" y="60" width="56" height="70" rx="12" fill="#11151c" stroke="#2c3446"/>
+      </svg>
+      <div class="chips" id="chips"><span class="chip">სტატუსი იტვირთება…</span></div>
+    </div>
+
+    <button class="lock" id="lockBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path id="shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span id="lockText">—</span>
+    </button>
+
+    <div class="grid">
+      <button class="btn" data-act="unlock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>გაღება</button>
+      <button class="btn" data-act="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ჩაკეტვა</button>
+      <button class="btn" data-act="wake"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>გაღვიძება</button>
+      <button class="btn" data-act="frunk"><svg viewBox="0 0 24 24"><path d="M4 14h16M6 14l2-6h8l2 6M5 14v4h14v-4"/></svg>წინა საბარგული</button>
+      <button class="btn" data-act="trunk"><svg viewBox="0 0 24 24"><path d="M4 10h16M6 10l2 6h8l2-6M5 10V6h14v4"/></svg>საბარგული</button>
+      <button class="btn" data-act="charge"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>დამტენის კარი</button>
+    </div>
+    <button class="ghost" id="refreshBtn">სტატუსის განახლება</button>
+  </section>
+
+  <details>
+    <summary>პარამეტრები და ჟურნალი</summary>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="ghost" id="forgetBtn">მანქანის დავიწყება</button>
+      <button class="ghost" id="disconnectBtn">გათიშვა</button>
+    </div>
+    <div id="log"></div>
+  </details>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
