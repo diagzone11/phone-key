@@ -149,6 +149,24 @@
   input[type=range] { -webkit-appearance: none; appearance: none; height: 6px; padding: 0; border: 0; background: #2c2c31; border-radius: 3px; margin-top: 10px; }
   input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--text); box-shadow: 0 2px 8px #0008; }
   input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--text); border: 0; }
+  /* slide to unlock / lock */
+  .slide { position: relative; margin: 6px 24px 0; height: 64px; border-radius: 32px; background: var(--bg2); overflow: hidden;
+    touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: inset 0 1px 0 #ffffff0a; }
+  .slideFill { position: absolute; left: 0; top: 0; bottom: 0; width: 64px; border-radius: 32px; background: linear-gradient(90deg, #5b8cff22, #5b8cff55); }
+  .slide.lockmode .slideFill { background: linear-gradient(90deg, #ffffff10, #ffffff30); }
+  .slideText { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-left: 48px; font-size: 15px; font-weight: 600;
+    color: transparent; background: linear-gradient(90deg, #6a6a70 0%, #6a6a70 40%, #f2f2f5 50%, #6a6a70 60%, #6a6a70 100%); background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; animation: shimmer 2.6s linear infinite; transition: opacity .2s; }
+  @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+  .knob { position: absolute; left: 4px; top: 4px; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px #0007; cursor: grab; touch-action: none; }
+  .slide.lockmode .knob { background: var(--text); color: #111; }
+  .knob svg { width: 26px; height: 26px; }
+  .slide.anim .knob, .slide.anim .slideFill { transition: transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), background .3s; }
+  .slide.busy .knob svg { animation: pulse 1s infinite; }
+  .slide.done .knob { background: var(--ok); color: #fff; }
+  .slide.fail .knob { background: var(--bad); color: #fff; animation: shake .4s; }
+  @keyframes shake { 25% { margin-left: -6px; } 75% { margin-left: 6px; } }
   .swatches { display: flex; gap: 14px; }
   .sw { width: 38px; height: 38px; border-radius: 50%; border: 2px solid transparent; outline: 2px solid transparent; outline-offset: 2px; }
   .sw.sel { outline-color: var(--text); }
@@ -235,6 +253,12 @@
     <svg viewBox="0 0 380 160" class="carSvg"></svg>
     <img id="heroPhoto" class="hidden" alt="">
     <div class="heroChips" id="heroChips"></div>
+  </div>
+
+  <div class="slide" id="slide">
+    <div class="slideFill" id="slideFill"></div>
+    <span class="slideText" id="slideText">გასრიალე გასაღებად</span>
+    <div class="knob" id="knob"><svg class="i"><use href="#i-unlock" id="knobIcon"/></svg></div>
   </div>
 
   <div class="quick">
