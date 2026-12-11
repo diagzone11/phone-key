@@ -110,6 +110,45 @@
   .btn.pri:disabled { opacity: .4; }
   .btn.sec2 { background: var(--bg2); }
   .btn.danger { background: none; color: var(--bad); }
+  .quick { grid-template-columns: repeat(5, 1fr) !important; padding-left: 8px !important; padding-right: 8px !important; }
+  .meta .l0 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--muted); }
+  .bat { width: 30px; height: 13px; border: 1.5px solid var(--dim); border-radius: 3.5px; padding: 1.5px; position: relative; }
+  .bat::after { content: ''; position: absolute; right: -4px; top: 3px; width: 2px; height: 5px; background: var(--dim); border-radius: 0 1px 1px 0; }
+  .bat i { display: block; height: 100%; width: 0; background: var(--text); border-radius: 1.5px; transition: width .4s; }
+  .bat i.low { background: var(--bad); }
+  .meta .chg { width: 15px; height: 15px; color: var(--ok); }
+  .phead .refresh { margin-left: auto; color: var(--muted); }
+  .phead .refresh.spin1 svg { animation: spin 1s linear infinite; }
+  .temps { display: flex; justify-content: space-around; color: var(--muted); font-size: 14px; }
+  .temps b { color: var(--text); font-weight: 600; }
+  .dial { display: flex; align-items: center; justify-content: space-between; padding: 10px 6px; }
+  .round { width: 58px; height: 58px; border-radius: 50%; background: var(--bg2); display: flex; align-items: center; justify-content: center; }
+  .round:active { background: #2a2a2e; }
+  .tset { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .tset span { font-size: 64px; font-weight: 300; letter-spacing: -2px; line-height: 1; }
+  .tset small { color: var(--muted); font-size: 13px; }
+  .dial.on .tset small { color: var(--accent); }
+  .btn.power { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .btn.power.on { background: var(--accent); color: #fff; }
+  .lv { display: flex; gap: 4px; margin-top: -6px !important; }
+  .lv i { width: 18px; height: 4px; border-radius: 2px; background: #3a3a40; }
+  .lv i.on { background: #ff8a3d; }
+  .tile.heat svg { color: #ff8a3d; }
+  .tile.big { padding: 26px 16px; align-items: center; text-align: center; }
+  .tile.big svg { width: 36px; height: 36px; }
+  .bigbat { background: var(--bg2); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .pct { display: flex; align-items: baseline; gap: 4px; }
+  .pct b { font-size: 56px; font-weight: 300; letter-spacing: -2px; line-height: 1; }
+  .pct span { font-size: 22px; color: var(--muted); }
+  .range { color: var(--muted); font-size: 15px; }
+  .barbig { position: relative; height: 12px; background: #2c2c31; border-radius: 6px; margin: 8px 0 2px; }
+  .barbig i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ok); border-radius: 6px; transition: width .5s; }
+  .barbig em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); border-radius: 1px; }
+  .cstate { font-size: 14px; color: var(--muted); }
+  .cstate.charging { color: var(--ok); }
+  input[type=range] { -webkit-appearance: none; appearance: none; height: 6px; padding: 0; border: 0; background: #2c2c31; border-radius: 3px; margin-top: 10px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--text); box-shadow: 0 2px 8px #0008; }
+  input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--text); border: 0; }
   .swatches { display: flex; gap: 14px; }
   .sw { width: 38px; height: 38px; border-radius: 50%; border: 2px solid transparent; outline: 2px solid transparent; outline-offset: 2px; }
   .sw.sel { outline-color: var(--text); }
@@ -146,6 +185,17 @@
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4C11 7 11.5 3.5 14 3.5s2.5 4-2 6.9M13.6 12c3.4-1 6.9-.5 6.9 2s-4 2.5-6.9-2M12 13.6c1 3.4.5 6.9-2 6.9s-2.5-4 2-6.9M10.4 12C7 13 3.5 12.5 3.5 10s4-2.5 6.9 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-lights" viewBox="0 0 24 24"><path d="M10 6.5C6 6.5 4 9 4 12s2 5.5 6 5.5c1.5 0 2-1 2-5.5s-.5-5.5-2-5.5zM15 8h5.5M15 12h5.5M15 16h5.5"/></symbol>
+    <symbol id="i-horn" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4.5V5.5L7 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><path d="M8 3.5c-1.3 0-2 1-1.8 2.3l1.3 8.2h7.5M7.5 14l-1 6.5M15 14l3 6.5M10 17h6"/><path d="M14 4.5c0 1.5-1 1.5-1 3s1 1.5 1 3M17 4.5c0 1.5-1 1.5-1 3s1 1.5 1 3"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M3.8 10.5 10 12M20.2 10.5 14 12M12 14v6.5"/></symbol>
+    <symbol id="i-defrost" viewBox="0 0 24 24"><path d="M4 17c2.5-6 13.5-6 16 0M7 9c0-2 1-2 1-4M12 8c0-2 1-2 1-4M17 9c0-2 1-2 1-4"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8M7 6.5a7 7 0 1 0 10 0"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5"/></symbol>
   </defs>
 </svg>
 
@@ -176,6 +226,7 @@
     </div>
   </div>
   <div class="meta">
+    <div class="l0 hidden" id="batLine"><span class="bat"><i id="batFill"></i></span><span id="batText">—</span><svg class="i chg hidden" id="batBolt"><use href="#i-bolt"/></svg></div>
     <div class="l1" id="lockLine"><svg class="i"><use href="#i-lock"/></svg><span id="lockText">—</span></div>
     <div class="l2"><span class="spin hidden" id="spin"></span><span class="dotc" id="dot"></span><span id="seenText">გათიშულია</span></div>
   </div>
@@ -188,13 +239,17 @@
 
   <div class="quick">
     <button id="qLock" aria-label="ჩაკეტვა"><svg class="i"><use href="#i-lock"/></svg></button>
-    <button id="qFrunk" aria-label="წინა საბარგული"><svg class="i"><use href="#i-frunk"/></svg></button>
+    <button id="qClimate" aria-label="კლიმატი"><svg class="i"><use href="#i-fan"/></svg></button>
     <button id="qCharge" aria-label="დამტენის კარი"><svg class="i"><use href="#i-bolt"/></svg></button>
+    <button id="qFrunk" aria-label="წინა საბარგული"><svg class="i"><use href="#i-frunk"/></svg></button>
     <button id="qTrunk" aria-label="საბარგული"><svg class="i"><use href="#i-trunk"/></svg></button>
   </div>
 
   <nav class="menu">
     <button class="row" data-page="pControls"><span class="ic"><svg class="i"><use href="#i-car"/></svg></span><span class="tx"><span class="t">კონტროლი</span><span class="s" id="controlsSub">კარები, საბარგულები</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
+    <button class="row" data-page="pClimate"><span class="ic"><svg class="i"><use href="#i-fan"/></svg></span><span class="tx"><span class="t">კლიმატი</span><span class="s" id="climateSub">—</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
+    <button class="row" data-page="pCharge"><span class="ic"><svg class="i"><use href="#i-bolt"/></svg></span><span class="tx"><span class="t">დატენვა</span><span class="s" id="chargeRowSub">—</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
+    <button class="row" data-page="pFind"><span class="ic"><svg class="i"><use href="#i-search"/></svg></span><span class="tx"><span class="t">მანქანის ძებნა</span><span class="s">ფარები, საყვირი</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
     <button class="row" data-page="pKey"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span class="tx"><span class="t">ტელეფონის გასაღები</span><span class="s" id="keySub">—</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
     <button class="row" data-page="pConn"><span class="ic"><svg class="i"><use href="#i-bt"/></svg></span><span class="tx"><span class="t">კავშირი</span><span class="s" id="connSub">Bluetooth</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
     <button class="row" data-page="pLog"><span class="ic"><svg class="i"><use href="#i-list"/></svg></span><span class="tx"><span class="t">ჟურნალი</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
@@ -224,6 +279,47 @@
     <button class="tile" data-act="trunk"><svg class="i"><use href="#i-trunk"/></svg><span class="t">საბარგული</span><span class="s">გაღება / დახურვა</span></button>
     <button class="tile" data-act="charge"><svg class="i"><use href="#i-bolt"/></svg><span class="t">დამტენის კარი</span><span class="s" id="chargeSub">გაღება</span></button>
     <button class="tile" data-act="wake"><svg class="i"><use href="#i-sun"/></svg><span class="t">გაღვიძება</span></button>
+  </div>
+</div></section>
+
+<section class="page" id="pClimate"><div class="inner">
+  <div class="phead"><button data-back><svg class="i"><use href="#i-back"/></svg></button><h2>კლიმატი</h2><button class="refresh" data-refresh aria-label="განახლება"><svg class="i"><use href="#i-refresh"/></svg></button></div>
+  <div class="temps"><span>სალონში <b id="tIn">—</b></span><span>გარეთ <b id="tOut">—</b></span></div>
+  <div class="dial" id="dial">
+    <button class="round" id="tMinus" aria-label="დაკლება"><svg class="i"><use href="#i-minus"/></svg></button>
+    <div class="tset"><span id="tSet">—</span><small id="tState">გამორთულია</small></div>
+    <button class="round" id="tPlus" aria-label="მომატება"><svg class="i"><use href="#i-plus"/></svg></button>
+  </div>
+  <button class="btn pri power" id="climateBtn"><svg class="i"><use href="#i-power"/></svg><span>ჩართვა</span></button>
+  <div class="tiles">
+    <button class="tile" id="seatL"><svg class="i"><use href="#i-seat"/></svg><span class="t">მძღოლის სავარძელი</span><span class="s lv"><i></i><i></i><i></i></span></button>
+    <button class="tile" id="seatR"><svg class="i"><use href="#i-seat"/></svg><span class="t">მგზავრის სავარძელი</span><span class="s lv"><i></i><i></i><i></i></span></button>
+    <button class="tile" id="wheelBtn"><svg class="i"><use href="#i-wheel"/></svg><span class="t">საჭის გათბობა</span><span class="s" id="wheelSub">გამორთულია</span></button>
+    <button class="tile" id="defrostBtn"><svg class="i"><use href="#i-defrost"/></svg><span class="t">მინების გათბობა</span><span class="s" id="defrostSub">გამორთულია</span></button>
+  </div>
+</div></section>
+
+<section class="page" id="pCharge"><div class="inner">
+  <div class="phead"><button data-back><svg class="i"><use href="#i-back"/></svg></button><h2>დატენვა</h2><button class="refresh" data-refresh aria-label="განახლება"><svg class="i"><use href="#i-refresh"/></svg></button></div>
+  <div class="bigbat">
+    <div class="pct"><b id="cLevel">—</b><span>%</span></div>
+    <div class="range" id="cRange">—</div>
+    <div class="barbig"><i id="cFill"></i><em id="cLimitMark"></em></div>
+    <div class="cstate" id="cState">—</div>
+  </div>
+  <label class="f">დატენვის ლიმიტი: <b style="color:var(--text)" id="limitVal">—</b>
+    <input type="range" id="limit" min="50" max="100" step="1">
+  </label>
+  <button class="btn pri" id="chargeBtn">დატენვის დაწყება</button>
+  <button class="btn sec2" id="portBtn">დამტენის კარის გაღება</button>
+</div></section>
+
+<section class="page" id="pFind"><div class="inner">
+  <div class="phead"><button data-back><svg class="i"><use href="#i-back"/></svg></button><h2>მანქანის ძებნა</h2></div>
+  <p class="note">მანქანა ახლოს უნდა იყოს (Bluetooth-ის მანძილზე, დაახლოებით 10–30 მეტრი): პარკინგზე ან ეზოში მოსაძებნად.</p>
+  <div class="tiles">
+    <button class="tile big" id="flashBtn"><svg class="i"><use href="#i-lights"/></svg><span class="t">ფარების ციმციმი</span></button>
+    <button class="tile big" id="honkBtn"><svg class="i"><use href="#i-horn"/></svg><span class="t">საყვირი</span></button>
   </div>
 </div></section>
 
