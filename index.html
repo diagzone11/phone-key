@@ -104,6 +104,9 @@
   .btn.pri:disabled { opacity: .4; }
   .btn.sec2 { background: var(--bg2); }
   .btn.danger { background: none; color: var(--bad); }
+  .swatches { display: flex; gap: 14px; }
+  .sw { width: 38px; height: 38px; border-radius: 50%; border: 2px solid transparent; outline: 2px solid transparent; outline-offset: 2px; }
+  .sw.sel { outline-color: var(--text); }
   #log { font-family: ui-monospace, Menlo, monospace; font-size: 11px; white-space: pre-wrap; background: var(--bg2); color: var(--muted); border-radius: 14px; padding: 12px; min-height: 120px; max-height: 280px; overflow: auto; }
 
   /* ---------- Setup ---------- */
@@ -231,6 +234,9 @@
 <section class="page" id="pConn"><div class="inner">
   <div class="phead"><button data-back><svg class="i"><use href="#i-back"/></svg></button><h2>კავშირი</h2></div>
   <label class="f">მანქანის სახელი<input id="nameEdit" maxlength="24"></label>
+  <div class="f" style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--muted)">მანქანის ფერი
+    <div class="swatches" id="swatches"></div>
+  </div>
   <label class="f">VIN<input id="vinShow" class="vin" readonly></label>
   <button class="btn pri" id="reconnectBtn">ხელახლა დაკავშირება</button>
   <button class="btn sec2" id="disconnectBtn">გათიშვა</button>
