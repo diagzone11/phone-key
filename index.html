@@ -192,6 +192,35 @@
   .scanBottom { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 24px calc(env(safe-area-inset-bottom) + 24px); display: flex; flex-direction: column; gap: 14px; align-items: center; }
   .scanMsg { color: #ddd; font-size: 14px; text-align: center; }
   .scanBottom .btn { width: 100%; }
+  .scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 4px 24px 6px; }
+  .scene { background: var(--bg2); border-radius: 18px; padding: 12px 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; transition: transform .15s; }
+  .scene:active { transform: scale(.96); }
+  .scene .em { font-size: 22px; margin-bottom: 4px; }
+  .scene .t { font-size: 15px; font-weight: 600; }
+  .scene .s { font-size: 11px; color: var(--muted); }
+  .scene.busy { opacity: .6; }
+  .scene.busy .em { animation: pulse 1s infinite; }
+  .cost { font-size: 13px; color: var(--muted); border-top: 1px solid #ffffff10; padding-top: 10px; margin-top: 4px; line-height: 1.6; }
+  .cost:empty { display: none; }
+  .cost b { color: var(--text); }
+  .chk { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+  .chk input { width: 22px; height: 22px; accent-color: var(--accent); }
+  .about { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0; }
+  .about .logo { width: 72px; height: 72px; border-radius: 18px; background: linear-gradient(145deg, #2a2d34, #0b0d10); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px #0008; }
+  .about .logo svg { width: 38px; height: 38px; }
+  .about b { font-size: 20px; } .about span { color: var(--muted); font-size: 13px; }
+  .onboard { position: fixed; inset: 0; z-index: 90; background: radial-gradient(120% 70% at 50% 0%, #26324a 0%, #161618 60%); display: flex; flex-direction: column;
+    padding: calc(env(safe-area-inset-top) + 40px) 24px calc(env(safe-area-inset-bottom) + 24px); }
+  .obSlides { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .obSlides::-webkit-scrollbar { display: none; }
+  .ob { flex: 0 0 100%; scroll-snap-align: center; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 0 4px; }
+  .obArt { font-size: 72px; letter-spacing: 8px; margin-bottom: 20px; }
+  .ob h2 { font-size: 30px; font-weight: 700; letter-spacing: -.5px; }
+  .ob p { font-size: 17px; line-height: 1.55; color: var(--muted); }
+  .obDots { display: flex; gap: 8px; justify-content: center; padding: 20px 0; }
+  .obDots i { width: 8px; height: 8px; border-radius: 4px; background: #ffffff30; transition: width .3s, background .3s; }
+  .obDots i.on { width: 24px; background: var(--text); }
+  .obBtns { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; }
   .swatches { display: flex; gap: 14px; }
   .sw { width: 38px; height: 38px; border-radius: 50%; border: 2px solid transparent; outline: 2px solid transparent; outline-offset: 2px; }
   .sw.sel { outline-color: var(--text); }
@@ -237,6 +266,8 @@
     <symbol id="i-defrost" viewBox="0 0 24 24"><path d="M4 17c2.5-6 13.5-6 16 0M7 9c0-2 1-2 1-4M12 8c0-2 1-2 1-4M17 9c0-2 1-2 1-4"/><path d="M4 17h16"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14c2 .8 3 2.8 3.2 6"/></symbol>
     <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2M18 14h2v2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
     <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8M7 6.5a7 7 0 1 0 10 0"/></symbol>
@@ -297,6 +328,12 @@
     <button id="qTrunk" aria-label="საბარგული"><svg class="i"><use href="#i-trunk"/></svg></button>
   </div>
 
+  <div class="scenes">
+    <button class="scene" data-scene="morning"><span class="em">☀️</span><span class="t">დილა</span><span class="s">გაღება + გათბობა</span></button>
+    <button class="scene" data-scene="leave"><span class="em">👋</span><span class="t">წასვლა</span><span class="s">ჩაკეტვა + გამორთვა</span></button>
+    <button class="scene" data-scene="charge"><span class="em">🔌</span><span class="t">დატენვა</span><span class="s">კარი + დაწყება</span></button>
+  </div>
+
   <nav class="menu">
     <button class="row" data-page="pControls"><span class="ic"><svg class="i"><use href="#i-car"/></svg></span><span class="tx"><span class="t">კონტროლი</span><span class="s" id="controlsSub">კარები, საბარგულები</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
     <button class="row" data-page="pClimate"><span class="ic"><svg class="i"><use href="#i-fan"/></svg></span><span class="tx"><span class="t">კლიმატი</span><span class="s" id="climateSub">—</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
@@ -305,6 +342,8 @@
     <button class="row" data-page="pShare" id="shareRow"><span class="ic"><svg class="i"><use href="#i-share"/></svg></span><span class="tx"><span class="t">გასაღების გაზიარება</span><span class="s" id="shareSub">QR კოდით, ბარათის გარეშე</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
     <button class="row" data-page="pKey"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span class="tx"><span class="t">ტელეფონის გასაღები</span><span class="s" id="keySub">—</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
     <button class="row" data-page="pConn"><span class="ic"><svg class="i"><use href="#i-bt"/></svg></span><span class="tx"><span class="t">კავშირი</span><span class="s" id="connSub">Bluetooth</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
+    <button class="row" data-page="pSettings"><span class="ic"><svg class="i"><use href="#i-gear"/></svg></span><span class="tx"><span class="t">პარამეტრები</span><span class="s">ტარიფი, ბატარეა, ერთეულები</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
+    <button class="row" data-page="pAbout"><span class="ic"><svg class="i"><use href="#i-info"/></svg></span><span class="tx"><span class="t">აპის შესახებ</span><span class="s">კონფიდენციალურობა, დახმარება</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
     <button class="row" data-page="pLog"><span class="ic"><svg class="i"><use href="#i-list"/></svg></span><span class="tx"><span class="t">ჟურნალი</span></span><span class="chev"><svg class="i"><use href="#i-chev"/></svg></span></button>
   </nav>
 </main>
@@ -359,6 +398,7 @@
     <div class="range" id="cRange">—</div>
     <div class="barbig"><i id="cFill"></i><em id="cLimitMark"></em></div>
     <div class="cstate" id="cState">—</div>
+    <div class="cost" id="cCost"></div>
   </div>
   <label class="f">დატენვის ლიმიტი: <b style="color:var(--text)" id="limitVal">—</b>
     <input type="range" id="limit" min="50" max="100" step="1">
@@ -401,6 +441,40 @@
   <div class="qrbox" id="myQr"></div>
   <div class="fp" style="text-align:center">შემოწმების კოდი: <b id="myFp">—</b></div>
   <button class="btn pri" id="guestConnectBtn">დამამატა, დაკავშირება</button>
+</div></section>
+
+<section class="page" id="pSettings"><div class="inner">
+  <div class="phead"><button data-back><svg class="i"><use href="#i-back"/></svg></button><h2>პარამეტრები</h2></div>
+  <label class="f">მანქანის მოდელი (ბატარეის ზომა)<select id="setModel">
+    <option value="54">Model 3 Standard Range (~54 კვტ·სთ)</option>
+    <option value="60">Model 3 / Y RWD (~60 კვტ·სთ)</option>
+    <option value="75" selected>Model 3 / Y Long Range (~75 კვტ·სთ)</option>
+    <option value="82">Model 3 / Y Performance (~82 კვტ·სთ)</option>
+    <option value="100">Model S / X (~100 კვტ·სთ)</option>
+  </select></label>
+  <label class="f">დენის ტარიფი (₾ 1 კვტ·სთ-ზე)<input id="setTariff" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.30"></label>
+  <p class="note small">სახლის ტარიფი იხილე დენის ქვითარზე. სწრაფ დამტენზე ფასი უფრო მაღალია.</p>
+  <label class="f">მანძილის ერთეული<select id="setUnit"><option value="km">კილომეტრი</option><option value="mi">მილი</option></select></label>
+  <label class="chk"><input type="checkbox" id="setAutoConnect"> <span>აპის გახსნისას ავტომატური დაკავშირება</span></label>
+  <label class="chk"><input type="checkbox" id="setHaptics"> <span>ვიბრაცია ღილაკებზე</span></label>
+  <button class="btn sec2" data-page="pConn">კავშირი და მანქანის მონაცემები</button>
+  <button class="btn sec2" id="onboardAgainBtn">გზამკვლევის ხელახლა ნახვა</button>
+</div></section>
+
+<section class="page" id="pAbout"><div class="inner">
+  <div class="phead"><button data-back><svg class="i"><use href="#i-back"/></svg></button><h2>აპის შესახებ</h2></div>
+  <div class="about">
+    <div class="logo"><svg class="i"><use href="#i-key"/></svg></div>
+    <b>Phone Key</b><span id="appVersion">ვერსია 1.0</span>
+  </div>
+  <h3 class="sub">კონფიდენციალურობა</h3>
+  <p class="note">აპს არ აქვს ანგარიში, სერვერი და ანალიტიკა. მანქანის მონაცემები, VIN, გასაღები და ჟურნალი მხოლოდ შენს ტელეფონზე ინახება. ტელეფონი მანქანას Bluetooth-ით პირდაპირ უკავშირდება, ინტერნეტის გარეშე. გასაღების საიდუმლო ნაწილი ტელეფონის დაცულ საცავშია და მისი ამოღება შეუძლებელია.</p>
+  <h3 class="sub">როგორ მუშაობს</h3>
+  <p class="note">აპი იყენებს მანქანის ღია Bluetooth პროტოკოლს, რომელსაც ოფიციალური ტელეფონის გასაღებიც იყენებს. ყველა ბრძანება დაშიფრული და ხელმოწერილია: ყალბ ან განმეორებით ბრძანებას მანქანა არ მიიღებს.</p>
+  <h3 class="sub">ხშირი პრობლემები</h3>
+  <p class="note"><b style="color:var(--text)">მანქანას ვერ პოულობს:</b> შეამოწმე VIN, ჩართე Bluetooth და დაუშვი აპს Bluetooth-ის ნებართვა, მიდი მანქანასთან ახლოს. „კავშირის" გვერდზე „ახლომდებარე მანქანების ძებნა" გაჩვენებს, რას ხედავს ტელეფონი.<br><b style="color:var(--text)">გასაღები არ ემატება:</b> დამატებისას Key Card-ს კონსოლზე შეეხე და დაადასტურე მანქანის ეკრანზე.<br><b style="color:var(--text)">ძველი Model S / X (2021-მდე)</b> ამ პროტოკოლს არ იყენებს.</p>
+  <h3 class="sub">სამართლებრივი</h3>
+  <p class="note small">Phone Key დამოუკიდებელი აპია და არ არის დაკავშირებული Tesla, Inc.-თან, არ არის მის მიერ შექმნილი ან მოწონებული. „Tesla", „Model 3", „Model Y", „Model S" და „Model X" Tesla, Inc.-ის სავაჭრო ნიშნებია და აქ მხოლოდ თავსებადობის აღსანიშნავად გამოიყენება. აპს იყენებ საკუთარი პასუხისმგებლობით; ყოველთვის გქონდეს თან სათადარიგო გასაღები (Key Card).</p>
 </div></section>
 
 <section class="page" id="pKey"><div class="inner">
@@ -450,6 +524,17 @@
 </div></section>
 
 <div class="toast" id="toast"></div>
+
+<div class="onboard hidden" id="onboard">
+  <div class="obSlides" id="obSlides">
+    <div class="ob"><div class="obArt">📱🔑</div><h2>ტელეფონი გასაღებად</h2><p>მანქანის გაღება, ჩაკეტვა და მართვა პირდაპირ ტელეფონიდან Bluetooth-ით. ინტერნეტი არ სჭირდება, ავტოფარეხშიც მუშაობს.</p></div>
+    <div class="ob"><div class="obArt">🪪✨</div><h2>ერთხელ დამატება</h2><p>შეიყვანე VIN, დაუკავშირდი და შეეხე Key Card-ს მანქანის კონსოლზე. ამის შემდეგ ტელეფონი თავად არის გასაღები.</p></div>
+    <div class="ob"><div class="obArt">🌡️🔋</div><h2>ყველაფერი ერთ ადგილას</h2><p>კლიმატი, სავარძლების გათბობა, დატენვა და ხარჯი ლარებში, მანქანის ძებნა და გასრიალებით გაღება.</p></div>
+    <div class="ob"><div class="obArt">🤝📷</div><h2>გაუზიარე მეგობრებს</h2><p>მისცე გასაღები ოჯახის წევრს ან მეგობარს QR კოდით, ვადით, ბარათის გარეშე. ნებისმიერ დროს გააუქმებ.</p></div>
+  </div>
+  <div class="obDots" id="obDots"></div>
+  <div class="obBtns"><button class="btn sec2" id="obSkip">გამოტოვება</button><button class="btn pri" id="obNext">შემდეგი</button></div>
+</div>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>
