@@ -432,6 +432,12 @@
     <span style="font-size:12px">ფოტო მხოლოდ ამ ტელეფონზე ინახება. საუკეთესოდ ჩანს გვერდიდან ან წინიდან გადაღებული, მუქ ფონზე.</span>
   </div>
   <label class="f">VIN<input id="vinShow" class="vin" readonly></label>
+  <div class="f" style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--muted)">
+    <span>მანქანის Bluetooth სახელი (VIN-იდან): <b id="bleName" style="color:var(--text);font-family:ui-monospace,monospace">—</b></span>
+    <button class="btn sec2" id="scanNearbyBtn">ახლომდებარე მანქანების ძებნა</button>
+    <div class="klist" id="nearby"></div>
+    <span style="font-size:12px">თუ ჩვენი აპი მანქანას ვერ პოულობს, აქ ნახავ, ტელეფონი რომელ მანქანებს ხედავს და ემთხვევა თუ არა რომელიმე შენს VIN-ს.</span>
+  </div>
   <button class="btn pri" id="reconnectBtn">ხელახლა დაკავშირება</button>
   <button class="btn sec2" id="disconnectBtn">გათიშვა</button>
   <button class="btn danger" id="forgetBtn">მანქანის წაშლა ამ ტელეფონიდან</button>
@@ -439,6 +445,7 @@
 
 <section class="page" id="pLog"><div class="inner">
   <div class="phead"><button data-back><svg class="i"><use href="#i-back"/></svg></button><h2>ჟურნალი</h2></div>
+  <div class="two"><button class="btn sec2" id="logCopyBtn">ასლის აღება</button><button class="btn sec2" id="logClearBtn">გასუფთავება</button></div>
   <div id="log"></div>
 </div></section>
 
